@@ -5,4 +5,4 @@
 [node name="MainScene" type="Node2D" unique_id=918853750]
 
 [node name="Player" parent="." unique_id=759245379 instance=ExtResource("1_0f027")]
-position = Vector2(60, 143)
+position = Vector2(72, 89)

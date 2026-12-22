@@ -1,0 +1,242 @@
+[
+ {
+  "name": "bauble_red",
+  "category": "decorations",
+  "x": 0,
+  "y": 0,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "bauble_blue",
+  "category": "decorations",
+  "x": 16,
+  "y": 0,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "bauble_gold",
+  "category": "decorations",
+  "x": 32,
+  "y": 0,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "bauble_green",
+  "category": "decorations",
+  "x": 48,
+  "y": 0,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "bauble_silver",
+  "category": "decorations",
+  "x": 64,
+  "y": 0,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "bauble_purple",
+  "category": "decorations",
+  "x": 80,
+  "y": 0,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "star",
+  "category": "decorations",
+  "x": 96,
+  "y": 0,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "bell_gold",
+  "category": "decorations",
+  "x": 112,
+  "y": 0,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "bell_silver",
+  "category": "decorations",
+  "x": 128,
+  "y": 0,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "wreath",
+  "category": "decorations",
+  "x": 144,
+  "y": 0,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "holly",
+  "category": "decorations",
+  "x": 0,
+  "y": 16,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "candle",
+  "category": "decorations",
+  "x": 16,
+  "y": 16,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "stocking_red",
+  "category": "decorations",
+  "x": 32,
+  "y": 16,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "stocking_green",
+  "category": "decorations",
+  "x": 48,
+  "y": 16,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "christmas_tree",
+  "category": "tree",
+  "x": 64,
+  "y": 16,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "christmas_tree_snowy",
+  "category": "tree",
+  "x": 80,
+  "y": 16,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "pine_cone",
+  "category": "tree",
+  "x": 96,
+  "y": 16,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "gift_red",
+  "category": "gifts",
+  "x": 112,
+  "y": 16,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "gift_green",
+  "category": "gifts",
+  "x": 128,
+  "y": 16,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "gift_blue",
+  "category": "gifts",
+  "x": 144,
+  "y": 16,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "candy_cane_red",
+  "category": "treats",
+  "x": 0,
+  "y": 32,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "candy_cane_green",
+  "category": "treats",
+  "x": 16,
+  "y": 32,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "gingerbread_man",
+  "category": "treats",
+  "x": 32,
+  "y": 32,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "hot_cocoa",
+  "category": "treats",
+  "x": 48,
+  "y": 32,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "snowman",
+  "category": "winter",
+  "x": 64,
+  "y": 32,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "santa_hat",
+  "category": "winter",
+  "x": 80,
+  "y": 32,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "mitten_red",
+  "category": "winter",
+  "x": 96,
+  "y": 32,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "mitten_blue",
+  "category": "winter",
+  "x": 112,
+  "y": 32,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "snowflake",
+  "category": "winter",
+  "x": 128,
+  "y": 32,
+  "w": 16,
+  "h": 16
+ },
+ {
+  "name": "snowflake_ice",
+  "category": "winter",
+  "x": 144,
+  "y": 32,
+  "w": 16,
+  "h": 16
+ }
+]

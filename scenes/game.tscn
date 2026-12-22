@@ -3,8 +3,48 @@
 [ext_resource type="Texture2D" uid="uid://bi878myu3eypu" path="res://assets/sprites/world_tileset.png" id="1_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://buha4gqevgyak" path="res://scenes/player.tscn" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://ce6mw25i8i4g" path="res://scenes/platform.tscn" id="3_lnu2h"]
-[ext_resource type="Texture2D" uid="uid://ch88fcs5yssn4" path="res://assets/free-christmas-pixel-icons/christmas_icons_atlas_16x16.png" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://brjc8ip7apcju" path="res://scenes/present.tscn" id="5_iywne"]
+[ext_resource type="Texture2D" uid="uid://ch88fcs5yssn4" path="res://assets/sprites/free-christmas-pixel-icons/christmas_icons_atlas_16x16.png" id="5_p57ef"]
+[ext_resource type="PackedScene" uid="uid://bc3aqooc5fsf6" path="res://scenes/killzone.tscn" id="6_p57ef"]
+
+[sub_resource type="Animation" id="Animation_lnu2h"]
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(336, 37), Vector2(432, 37)]
+}
+
+[sub_resource type="Animation" id="Animation_lbhrr"]
+resource_name = "move"
+length = 1.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(336, 37), Vector2(432, 37)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iywne"]
+_data = {
+&"RESET": SubResource("Animation_lnu2h"),
+&"move": SubResource("Animation_lbhrr")
+}
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2o6t"]
 texture = ExtResource("1_yqjtg")
@@ -180,46 +220,8 @@ texture = ExtResource("1_yqjtg")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_e2o6t")
 
-[sub_resource type="Animation" id="Animation_lnu2h"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(336, 37)]
-}
-
-[sub_resource type="Animation" id="Animation_lbhrr"]
-resource_name = "move"
-length = 1.5
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(336, 37), Vector2(432, 37)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_iywne"]
-_data = {
-&"RESET": SubResource("Animation_lnu2h"),
-&"move": SubResource("Animation_lbhrr")
-}
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lbhrr"]
-texture = ExtResource("4_lbhrr")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7drbe"]
+texture = ExtResource("5_p57ef")
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -251,19 +253,25 @@ texture = ExtResource("4_lbhrr")
 8:2/0 = 0
 9:2/0 = 0
 
-[sub_resource type="TileSet" id="TileSet_lnu2h"]
-sources/0 = SubResource("TileSetAtlasSource_lbhrr")
+[sub_resource type="TileSet" id="TileSet_ghwfc"]
+sources/0 = SubResource("TileSetAtlasSource_7drbe")
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xlapc"]
 
 [node name="Game" type="Node2D" unique_id=2046502078]
 
-[node name="TileMap" type="TileMap" parent="." unique_id=175857705]
-tile_set = SubResource("TileSet_80nbo")
-format = 2
+[node name="MovingPlatform" parent="." unique_id=1520122707 instance=ExtResource("3_lnu2h")]
+position = Vector2(336, 37)
 
-[node name="Layer0" type="TileMapLayer" parent="TileMap" unique_id=1211099235]
-use_parent_material = true
-tile_map_data = PackedByteArray("AAD+/wEAAAAHAAEAAAD//wEAAAAHAAEAAAAAAAIAAAAHAAEAAAABAAIAAAAHAAEAAAACAAIAAAAHAAEAAAAGAAIAAAAHAAAAAAAHAAIAAAAHAAAAAAAIAAIAAAAHAAAAAAAKAAEAAAAHAAEAAAALAAEAAAAHAAEAAAAMAAEAAAAHAAEAAAANAAEAAAAHAAEAAAASAAIAAAAHAAAAAAATAAIAAAAHAAAAAAARAAIAAAAHAAAAAAAOAAIAAAAHAAEAAAATAAMAAAAGAAIAAAASAAMAAAAGAAIAAAASAAQAAAAGAAIAAAARAAQAAAAGAAIAAAARAAMAAAAGAAIAAAAOAAMAAAAIAAAAAAAOAAQAAAAGAAEAAAANAAQAAAAGAAEAAAANAAMAAAAGAAEAAAANAAIAAAAGAAEAAAAMAAIAAAAIAAAAAAALAAIAAAAGAAEAAAAKAAIAAAAIAAEAAAALAAMAAAAIAAAAAAAKAAMAAAAGAAEAAAAMAAMAAAAGAAEAAAAIAAMAAAAGAAIAAAAHAAMAAAAGAAIAAAAGAAMAAAAGAAIAAAACAAMAAAAIAAEAAAABAAMAAAAGAAEAAAAAAAMAAAAGAAEAAAD//wIAAAAIAAAAAAD+/wIAAAAGAAEAAAD+/wMAAAAGAAEAAAD//wMAAAAIAAEAAAD//wQAAAAGAAEAAAAAAAQAAAAGAAEAAAABAAQAAAAIAAAAAAACAAQAAAAGAAEAAAADAAIAAAAJAAAAAAAEAAIAAAAKAAAAAAAFAAIAAAALAAAAAAAPAAIAAAAJAAAAAAAQAAIAAAALAAAAAAAHAAEAAAAGAAcAAAABAAEAAAAGAAYAAAASAAAAAAAGAAQAAAASAAEAAAAGAAUAAAATAAEAAAAAAAgAAAAEAP7/AAAHAAAAAAAFAP7/AAAHAAAAAAAGAP3/AAAHAAAAAAAHAP3/AAAHAAAAAAAGAP7/AAAGAAIAAAAcAAIAAAAHAAEAAAAdAAIAAAAHAAEAAAAeAAIAAAAHAAEAAAAcAAMAAAAGAAEAAAAdAAMAAAAGAAEAAAAeAAMAAAAIAAAAAAAeAAQAAAAGAAEAAAAdAAQAAAAGAAEAAAAcAAQAAAAIAAEAAAAHAP7/AAAGAAIAAAASAP//AAAGAAQAAAASAP7/AAAGAAMAAAALAAAAAAAGAAgAAAAHAPz/AAAGAAgAAAAfAAIAAAAJAAAAAAAgAAIAAAAKAAAAAAAhAAIAAAALAAAAAAAiAAIAAAAGAAEAAAAiAAMAAAAGAAEAAAAjAAMAAAAGAAEAAAAkAAMAAAAEAAkAAAAkAAQAAAAGAAEAAAAkAAUAAAAGAAEAAAArAAQAAAAGAAEAAAAsAAQAAAAGAAEAAAAtAAMAAAAGAAEAAAAtAAIAAAAGAAEAAAAuAAIAAAAGAAEAAAAmAAQAAAAEAAoAAAApAAQAAAAEAAoAAAAlAAMAAAAEAAkAAAAqAAMAAAAEAAkAAAApAAIAAAAKAAAAAAAjAAQAAAAGAAEAAAAsAAMAAAAGAAEAAAAsAAIAAAAGAAEAAAAlAAIAAAAKAAAAAAAmAAIAAAAKAAAAAAAnAPr/AAAAAAwAAAAoAPr/AAAAAAwAAAAnAAQAAAAEAAoAAAAoAAQAAAAEAAoAAAApAPr/AAAEAAoAAAApAPv/AAAGAAEAAAAmAPv/AAAGAAEAAAAmAPr/AAAGAAEAAAAlAPr/AAAGAAEAAAAlAPn/AAAGAAEAAAAqAPr/AAAEAAoAAAArAPr/AAAGAAEAAAArAPn/AAAGAAEAAAAsAPn/AAAGAAEAAAAqAPv/AAAGAAEAAAAkAPn/AAAGAAEAAAAkAPr/AAAGAAEAAAAjAPn/AAAGAAEAAAApAPz/AAAGAAEAAAAnAAMAAAAEAAoAAAAoAAMAAAAEAAoAAAApAAMAAAAEAAkAAAAmAAMAAAAEAAkAAAAmAPn/AAAEAAkAAAAnAPn/AAAEAAkAAAAoAPn/AAAEAAkAAAApAPn/AAAEAAkAAAAqAPn/AAAEAAkAAAAnAPz/AAAAAA4AAAAnAP3/AAAAAA8AAAAnAP7/AAAAAA4AADAnAP//AAAAAA0AAAAnAAAAAAAAAAwAADAnAAEAAAAAAAsAAAAnAAIAAAAAAAoAADAoAPz/AAAAAA4AAAAoAP3/AAAAAA8AAAAoAP7/AAAAAA4AADAoAP//AAAAAA0AAAAoAAAAAAAAAAwAADAoAAEAAAAAAAsAAAAoAAIAAAAAAAoAADAoAPv/AAAAAA0AAAAnAPv/AAAAAA0AAAAoAAYAAAAGAAEAAAAnAAYAAAAGAAEAAAAmAAYAAAAGAAEAAAApAAYAAAAGAAEAAAArAAMAAAAEAAkAAAAlAAYAAAAGAAEAAAArAAUAAAAGAAEAAAAqAAUAAAAGAAEAAAAqAAYAAAAGAAEAAAAnAAUAAAAGAAEAAAAmAAUAAAAGAAEAAAAlAAUAAAAGAAEAAAAlAAQAAAAGAAEAAAAoAAUAAAAGAAEAAAApAAUAAAAGAAEAAAAqAAQAAAAGAAEAAAArAAIAAAALAAAAAAAqAAIAAAAKAAAAAAAkAAIAAAAKAAAAAAAjAAIAAAAJAAAAAAA=")
-tile_set = SubResource("TileSet_80nbo")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatform" unique_id=1693793053]
+libraries/ = SubResource("AnimationLibrary_iywne")
+autoplay = &"RESET"
+
+[node name="Platform" parent="." unique_id=760021353 instance=ExtResource("3_lnu2h")]
+position = Vector2(35, -19)
+
+[node name="Present" parent="." unique_id=782125725 instance=ExtResource("5_iywne")]
+position = Vector2(744, 25)
 
 [node name="Player" parent="." unique_id=511246535 instance=ExtResource("2_lnu2h")]
 z_index = 5
@@ -272,26 +280,30 @@ position = Vector2(-3, 9)
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1051144663]
 position = Vector2(-1, -7)
 zoom = Vector2(4, 4)
+limit_bottom = 150
+limit_smoothed = true
 position_smoothing_enabled = true
 
-[node name="Platform" parent="." unique_id=760021353 instance=ExtResource("3_lnu2h")]
-position = Vector2(35, -19)
-
-[node name="MovingPlatform" parent="." unique_id=1520122707 instance=ExtResource("3_lnu2h")]
-position = Vector2(336, 37)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatform" unique_id=1693793053]
-libraries/ = SubResource("AnimationLibrary_iywne")
-autoplay = &"move"
-
-[node name="TileMap2" type="TileMap" parent="." unique_id=605784375]
-tile_set = SubResource("TileSet_lnu2h")
+[node name="TileMap" type="TileMap" parent="." unique_id=175857705]
+tile_set = SubResource("TileSet_80nbo")
 format = 2
 
-[node name="Layer0" type="TileMapLayer" parent="TileMap2" unique_id=530929510]
+[node name="Layer1" type="TileMapLayer" parent="TileMap" unique_id=1211099235]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAD+/wEAAAAHAAEAAAD//wEAAAAHAAEAAAAAAAIAAAAHAAEAAAABAAIAAAAHAAEAAAACAAIAAAAHAAEAAAAGAAIAAAAHAAAAAAAHAAIAAAAHAAAAAAAIAAIAAAAHAAAAAAAKAAEAAAAHAAEAAAALAAEAAAAHAAEAAAAMAAEAAAAHAAEAAAANAAEAAAAHAAEAAAASAAIAAAAHAAAAAAATAAIAAAAHAAAAAAARAAIAAAAHAAAAAAAOAAIAAAAHAAEAAAATAAMAAAAGAAIAAAASAAMAAAAGAAIAAAASAAQAAAAGAAIAAAARAAQAAAAGAAIAAAARAAMAAAAGAAIAAAAOAAMAAAAIAAAAAAAOAAQAAAAGAAEAAAANAAQAAAAGAAEAAAANAAMAAAAGAAEAAAANAAIAAAAGAAEAAAAMAAIAAAAIAAAAAAALAAIAAAAGAAEAAAAKAAIAAAAIAAEAAAALAAMAAAAIAAAAAAAKAAMAAAAGAAEAAAAMAAMAAAAGAAEAAAAIAAMAAAAGAAIAAAAHAAMAAAAGAAIAAAAGAAMAAAAGAAIAAAACAAMAAAAIAAEAAAABAAMAAAAGAAEAAAAAAAMAAAAGAAEAAAD//wIAAAAIAAAAAAD+/wIAAAAGAAEAAAD+/wMAAAAGAAEAAAD//wMAAAAIAAEAAAD//wQAAAAGAAEAAAAAAAQAAAAGAAEAAAABAAQAAAAIAAAAAAACAAQAAAAGAAEAAAADAAIAAAAJAAAAAAAEAAIAAAAKAAAAAAAFAAIAAAALAAAAAAAPAAIAAAAJAAAAAAAQAAIAAAALAAAAAAAHAAEAAAAGAAcAAAABAAEAAAAGAAYAAAASAAAAAAAGAAQAAAASAAEAAAAGAAUAAAATAAEAAAAAAAgAAAAEAP7/AAAHAAAAAAAFAP7/AAAHAAAAAAAGAP3/AAAHAAAAAAAHAP3/AAAHAAAAAAAGAP7/AAAGAAIAAAAcAAIAAAAHAAEAAAAdAAIAAAAHAAEAAAAeAAIAAAAHAAEAAAAcAAMAAAAGAAEAAAAdAAMAAAAGAAEAAAAeAAMAAAAIAAAAAAAeAAQAAAAGAAEAAAAdAAQAAAAGAAEAAAAcAAQAAAAIAAEAAAAHAP7/AAAGAAIAAAASAP//AAAGAAQAAAASAP7/AAAGAAMAAAALAAAAAAAGAAgAAAAHAPz/AAAGAAgAAAAfAAIAAAAJAAAAAAAgAAIAAAAKAAAAAAAhAAIAAAALAAAAAAAiAAIAAAAGAAEAAAAiAAMAAAAGAAEAAAAjAAMAAAAGAAEAAAAkAAMAAAAEAAkAAAAkAAQAAAAGAAEAAAAkAAUAAAAGAAEAAAArAAQAAAAGAAEAAAAsAAQAAAAGAAEAAAAtAAMAAAAGAAEAAAAtAAIAAAAGAAEAAAAuAAIAAAAGAAEAAAAmAAQAAAAEAAoAAAApAAQAAAAEAAoAAAAlAAMAAAAEAAkAAAAqAAMAAAAEAAkAAAApAAIAAAAKAAAAAAAjAAQAAAAGAAEAAAAsAAMAAAAGAAEAAAAsAAIAAAAGAAEAAAAlAAIAAAAKAAAAAAAmAAIAAAAKAAAAAAAnAPr/AAAAAAwAAAAoAPr/AAAAAAwAAAAnAAQAAAAEAAoAAAAoAAQAAAAEAAoAAAApAPr/AAAEAAoAAAApAPv/AAAGAAEAAAAmAPv/AAAGAAEAAAAmAPr/AAAGAAEAAAAlAPr/AAAGAAEAAAAlAPn/AAAGAAEAAAAqAPr/AAAEAAoAAAArAPr/AAAGAAEAAAArAPn/AAAGAAEAAAAsAPn/AAAGAAEAAAAqAPv/AAAGAAEAAAAkAPn/AAAGAAEAAAAkAPr/AAAGAAEAAAAjAPn/AAAGAAEAAAApAPz/AAAGAAEAAAAnAAMAAAAEAAoAAAAoAAMAAAAEAAoAAAApAAMAAAAEAAkAAAAmAAMAAAAEAAkAAAAmAPn/AAAEAAkAAAAnAPn/AAAEAAkAAAAoAPn/AAAEAAkAAAApAPn/AAAEAAkAAAAqAPn/AAAEAAkAAAAnAPz/AAAAAA4AAAAnAP3/AAAAAA8AAAAnAP7/AAAAAA4AADAnAP//AAAAAA0AAAAnAAAAAAAAAAwAADAnAAEAAAAAAAsAAAAnAAIAAAAAAAoAADAoAPz/AAAAAA4AAAAoAP3/AAAAAA8AAAAoAP7/AAAAAA4AADAoAP//AAAAAA0AAAAoAAAAAAAAAAwAADAoAAEAAAAAAAsAAAAoAAIAAAAAAAoAADAoAPv/AAAAAA0AAAAnAPv/AAAAAA0AAAAoAAYAAAAGAAEAAAAnAAYAAAAGAAEAAAAmAAYAAAAGAAEAAAApAAYAAAAGAAEAAAArAAMAAAAEAAkAAAAlAAYAAAAGAAEAAAArAAUAAAAGAAEAAAAqAAUAAAAGAAEAAAAqAAYAAAAGAAEAAAAnAAUAAAAGAAEAAAAmAAUAAAAGAAEAAAAlAAUAAAAGAAEAAAAlAAQAAAAGAAEAAAAoAAUAAAAGAAEAAAApAAUAAAAGAAEAAAAqAAQAAAAGAAEAAAArAAIAAAALAAAAAAAqAAIAAAAKAAAAAAAkAAIAAAAKAAAAAAAjAAIAAAAJAAAAAAA=")
+tile_set = SubResource("TileSet_80nbo")
+
+[node name="Layer2" type="TileMapLayer" parent="TileMap" unique_id=530929510]
 use_parent_material = true
 tile_map_data = PackedByteArray("AAAMAPr/AAAIAAIAAAAbAP7/AAAIAAIAAAAgAPb/AAAIAAIAAAAxAP3/AAAIAAIAAAA8APf/AAAIAAIAAAA0APv/AAAIAAIAAAAVAPb/AAAIAAIAAAD///j/AAAIAAIAAAD4//7/AAAIAAIAAAAGAPr/AAAJAAIAAAD+//z/AAAJAAIAAAANAPj/AAAJAAIAAAAPAP3/AAAJAAIAAAAhAP//AAAJAAIAAAAcAPn/AAAJAAIAAAAXAPv/AAAJAAIAAAAuAPb/AAAJAAIAAAA6AP3/AAAJAAIAAAA1APf/AAAJAAIAAAA1AP7/AAAJAAIAAAAkAPv/AAAIAAAAAAAFAP3/AAAEAAIAAAAdAAEAAAAEAAIAAAArAPj/AAACAAIAAAAcAAUAAAAAAAAAAAAqAAcAAAABAAAAAAAkAAYAAAAEAAAAAAARAAUAAAACAAAAAAAHAAQAAAADAAAAAAAMAAQAAAAFAAAAAAD//wUAAAAAAAAAAAA=")
-tile_set = SubResource("TileSet_lnu2h")
+tile_set = SubResource("TileSet_ghwfc")
 
-[node name="Present" parent="." unique_id=782125725 instance=ExtResource("5_iywne")]
-position = Vector2(744, 25)
+[node name="Layer0" type="TileMapLayer" parent="TileMap" unique_id=491861318]
+use_parent_material = true
+tile_set = SubResource("TileSet_80nbo")
+
+[node name="Killzone" parent="." unique_id=198225902 instance=ExtResource("6_p57ef")]
+position = Vector2(334, 136)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1187088785]
+shape = SubResource("WorldBoundaryShape2D_xlapc")

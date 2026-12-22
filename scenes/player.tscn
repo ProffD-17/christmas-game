@@ -1,22 +1,22 @@
 [gd_scene format=3 uid="uid://buha4gqevgyak"]
 
-[ext_resource type="Script" uid="uid://bq3syx32bebix" path="res://scripts/player.gd" id="1_onrkg"]
-[ext_resource type="Texture2D" uid="uid://jp58ti4pav53" path="res://assets/sprites/knight.png" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://bq3syx32bebix" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://jp58ti4pav53" path="res://assets/sprites/knight.png" id="2_qhqgy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
-atlas = ExtResource("2_onrkg")
+atlas = ExtResource("2_qhqgy")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
-atlas = ExtResource("2_onrkg")
+atlas = ExtResource("2_qhqgy")
 region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
-atlas = ExtResource("2_onrkg")
+atlas = ExtResource("2_qhqgy")
 region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
-atlas = ExtResource("2_onrkg")
+atlas = ExtResource("2_qhqgy")
 region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_i3pqv"]
@@ -43,7 +43,8 @@ animations = [{
 radius = 5.0
 
 [node name="Player" type="CharacterBody2D" unique_id=511246535]
-script = ExtResource("1_onrkg")
+collision_layer = 2
+script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1803321866]
 position = Vector2(0, -12)

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://buha4gqevgyak" path="res://scenes/player.tscn" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://ce6mw25i8i4g" path="res://scenes/platform.tscn" id="3_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://ch88fcs5yssn4" path="res://assets/free-christmas-pixel-icons/christmas_icons_atlas_16x16.png" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://brjc8ip7apcju" path="res://scenes/present.tscn" id="5_iywne"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2o6t"]
 texture = ExtResource("1_yqjtg")
@@ -291,3 +292,6 @@ format = 2
 use_parent_material = true
 tile_map_data = PackedByteArray("AAAMAPr/AAAIAAIAAAAbAP7/AAAIAAIAAAAgAPb/AAAIAAIAAAAxAP3/AAAIAAIAAAA8APf/AAAIAAIAAAA0APv/AAAIAAIAAAAVAPb/AAAIAAIAAAD///j/AAAIAAIAAAD4//7/AAAIAAIAAAAGAPr/AAAJAAIAAAD+//z/AAAJAAIAAAANAPj/AAAJAAIAAAAPAP3/AAAJAAIAAAAhAP//AAAJAAIAAAAcAPn/AAAJAAIAAAAXAPv/AAAJAAIAAAAuAPb/AAAJAAIAAAA6AP3/AAAJAAIAAAA1APf/AAAJAAIAAAA1AP7/AAAJAAIAAAAkAPv/AAAIAAAAAAAFAP3/AAAEAAIAAAAdAAEAAAAEAAIAAAArAPj/AAACAAIAAAAcAAUAAAAAAAAAAAAqAAcAAAABAAAAAAAkAAYAAAAEAAAAAAARAAUAAAACAAAAAAAHAAQAAAADAAAAAAAMAAQAAAAFAAAAAAD//wUAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_lnu2h")
+
+[node name="Present" parent="." unique_id=782125725 instance=ExtResource("5_iywne")]
+position = Vector2(744, 25)

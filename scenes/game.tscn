@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bi878myu3eypu" path="res://assets/sprites/world_tileset.png" id="1_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://buha4gqevgyak" path="res://scenes/player.tscn" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://ce6mw25i8i4g" path="res://scenes/platform.tscn" id="3_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://ch88fcs5yssn4" path="res://assets/free-christmas-pixel-icons/christmas_icons_atlas_16x16.png" id="4_lbhrr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2o6t"]
 texture = ExtResource("1_yqjtg")
@@ -216,6 +217,42 @@ _data = {
 &"move": SubResource("Animation_lbhrr")
 }
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lbhrr"]
+texture = ExtResource("4_lbhrr")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_lnu2h"]
+sources/0 = SubResource("TileSetAtlasSource_lbhrr")
+
 [node name="Game" type="Node2D" unique_id=2046502078]
 
 [node name="TileMap" type="TileMap" parent="." unique_id=175857705]
@@ -245,3 +282,12 @@ position = Vector2(336, 37)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MovingPlatform" unique_id=1693793053]
 libraries/ = SubResource("AnimationLibrary_iywne")
 autoplay = &"move"
+
+[node name="TileMap2" type="TileMap" parent="." unique_id=605784375]
+tile_set = SubResource("TileSet_lnu2h")
+format = 2
+
+[node name="Layer0" type="TileMapLayer" parent="TileMap2" unique_id=530929510]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAMAPr/AAAIAAIAAAAbAP7/AAAIAAIAAAAgAPb/AAAIAAIAAAAxAP3/AAAIAAIAAAA8APf/AAAIAAIAAAA0APv/AAAIAAIAAAAVAPb/AAAIAAIAAAD///j/AAAIAAIAAAD4//7/AAAIAAIAAAAGAPr/AAAJAAIAAAD+//z/AAAJAAIAAAANAPj/AAAJAAIAAAAPAP3/AAAJAAIAAAAhAP//AAAJAAIAAAAcAPn/AAAJAAIAAAAXAPv/AAAJAAIAAAAuAPb/AAAJAAIAAAA6AP3/AAAJAAIAAAA1APf/AAAJAAIAAAA1AP7/AAAJAAIAAAAkAPv/AAAIAAAAAAAFAP3/AAAEAAIAAAAdAAEAAAAEAAIAAAArAPj/AAACAAIAAAAcAAUAAAAAAAAAAAAqAAcAAAABAAAAAAAkAAYAAAAEAAAAAAARAAUAAAACAAAAAAAHAAQAAAADAAAAAAAMAAQAAAAFAAAAAAD//wUAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_lnu2h")

@@ -280,7 +280,7 @@ position = Vector2(744, 25)
 position = Vector2(323, -103)
 
 [node name="Present3" parent="Presents" unique_id=1050561436 instance=ExtResource("5_iywne")]
-position = Vector2(65, 19)
+position = Vector2(104, 25)
 
 [node name="Enemies" type="Node" parent="." unique_id=1115324042]
 
@@ -321,3 +321,5 @@ theme_override_font_sizes/font_size = 19
 text = "Space or ^ to jump."
 
 [node name="UI" parent="." unique_id=98692853 instance=ExtResource("9_0tnpc")]
+offset_left = 1.0
+offset_right = 1.0

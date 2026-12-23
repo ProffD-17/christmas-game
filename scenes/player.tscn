@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bq3syx32bebix" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://1iggwtq82py5" path="res://assets/sprites/santa_sheets/idle_sheet.png" id="2_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://bj6dro052a7k8" path="res://assets/sprites/santa_sheets/run_sheet.png" id="3_dqkch"]
+[ext_resource type="AudioStream" uid="uid://dgtxkrda3x4dr" path="res://assets/sounds/jump.wav" id="4_dqkch"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
 atlas = ExtResource("2_qhqgy")
@@ -128,3 +129,6 @@ autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1290140387]
 position = Vector2(1, -6)
 shape = SubResource("CircleShape2D_e2o6t")
+
+[node name="Jump" type="AudioStreamPlayer" parent="." unique_id=1710937619]
+stream = ExtResource("4_dqkch")

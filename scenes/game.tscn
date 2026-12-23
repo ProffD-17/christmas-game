@@ -283,6 +283,9 @@ position = Vector2(744, 25)
 [node name="Present2" parent="Presents" unique_id=1193634057 instance=ExtResource("5_iywne")]
 position = Vector2(323, -103)
 
+[node name="Present4" parent="Presents" unique_id=817439387 instance=ExtResource("5_iywne")]
+position = Vector2(472, 25)
+
 [node name="Present3" parent="Presents" unique_id=1050561436 instance=ExtResource("5_iywne")]
 position = Vector2(104, 25)
 
@@ -313,6 +316,18 @@ theme_override_fonts/font = ExtResource("7_u5sy4")
 theme_override_font_sizes/font_size = 19
 text = "This guy is not your friend.
 "
+
+[node name="Label4" type="Label" parent="Labels" unique_id=608351030]
+offset_left = 411.0
+offset_top = -72.0
+offset_right = 595.0
+offset_bottom = -29.0
+theme_override_colors/font_color = Color(0.3882353, 0.41960785, 0.52156866, 1)
+theme_override_fonts/font = ExtResource("7_u5sy4")
+theme_override_font_sizes/font_size = 19
+text = "Collect presents to give to children"
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Label2" type="Label" parent="Labels" unique_id=1157625328]
 offset_left = 64.0

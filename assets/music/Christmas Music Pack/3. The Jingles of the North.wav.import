@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://0hu1pr0fiq8v"
+path="res://.godot/imported/3. The Jingles of the North.wav-9a009b1f04fe49590959d2e94b36fd4b.sample"
+
+[deps]
+
+source_file="res://assets/music/Christmas Music Pack/3. The Jingles of the North.wav"
+dest_files=["res://.godot/imported/3. The Jingles of the North.wav-9a009b1f04fe49590959d2e94b36fd4b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

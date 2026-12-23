@@ -7,6 +7,13 @@ const JUMP_VELOCITY = -300.0
 # get animated sprite
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
+# label to show players thier score
+# todo: move this?
+
+@onready var game_manager: Node = %GameManager
+
+
+
 
 # this runs 60 times a second
 func _physics_process(delta: float) -> void:
@@ -44,3 +51,4 @@ func _physics_process(delta: float) -> void:
 		animated_sprite.play("jump")
 
 	move_and_slide()
+	

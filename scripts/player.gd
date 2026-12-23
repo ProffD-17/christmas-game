@@ -19,6 +19,7 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+		
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -47,8 +48,11 @@ func _physics_process(delta: float) -> void:
 			# moving but on ground so play run
 			animated_sprite.play("run")
 	else:
-		# in air so play jump
-		animated_sprite.play("jump")
+		# handle in air animation
+		if velocity.y >= 0:
+			animated_sprite.play("rise")
+		else:
+			animated_sprite.play("fall")
 
 	move_and_slide()
 	

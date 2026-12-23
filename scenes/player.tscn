@@ -2,8 +2,18 @@
 
 [ext_resource type="Script" uid="uid://bq3syx32bebix" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://1iggwtq82py5" path="res://assets/sprites/santa_sheets/idle_sheet.png" id="2_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://0o7nofqtjxi1" path="res://assets/sprites/santa_sheets/jump/jump_down_sheet.png" id="2_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://bj6dro052a7k8" path="res://assets/sprites/santa_sheets/run_sheet.png" id="3_dqkch"]
 [ext_resource type="AudioStream" uid="uid://dgtxkrda3x4dr" path="res://assets/sounds/jump.wav" id="4_dqkch"]
+[ext_resource type="Texture2D" uid="uid://ctsb2yr4uqv3u" path="res://assets/sprites/santa_sheets/jump/jump_up_sheet.png" id="4_fjrip"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
+atlas = ExtResource("2_tuyoq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fulsm"]
+atlas = ExtResource("2_tuyoq")
+region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
 atlas = ExtResource("2_qhqgy")
@@ -29,9 +39,13 @@ region = Rect2(128, 0, 32, 32)
 atlas = ExtResource("2_qhqgy")
 region = Rect2(160, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
-atlas = ExtResource("2_qhqgy")
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r5pv"]
+atlas = ExtResource("4_fjrip")
 region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60mlk"]
+atlas = ExtResource("4_fjrip")
+region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3v2ag"]
 atlas = ExtResource("3_dqkch")
@@ -61,6 +75,17 @@ region = Rect2(160, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fulsm")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_qlg0r")
 }, {
 "duration": 1.0,
@@ -84,10 +109,13 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_d2wvv")
+"texture": SubResource("AtlasTexture_4r5pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60mlk")
 }],
 "loop": 1,
-"name": &"jump",
+"name": &"rise",
 "speed": 5.0
 }, {
 "frames": [{
@@ -123,7 +151,7 @@ script = ExtResource("1_g2els")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1803321866]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_i3pqv")
-animation = &"idle"
+animation = &"rise"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1290140387]
@@ -132,3 +160,4 @@ shape = SubResource("CircleShape2D_e2o6t")
 
 [node name="Jump" type="AudioStreamPlayer" parent="." unique_id=1710937619]
 stream = ExtResource("4_dqkch")
+bus = &"SFX"

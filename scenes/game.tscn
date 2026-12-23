@@ -279,6 +279,9 @@ position = Vector2(744, 25)
 [node name="Present2" parent="Presents" unique_id=1193634057 instance=ExtResource("5_iywne")]
 position = Vector2(323, -103)
 
+[node name="Present3" parent="Presents" unique_id=1050561436 instance=ExtResource("5_iywne")]
+position = Vector2(65, 19)
+
 [node name="Enemies" type="Node" parent="." unique_id=1115324042]
 
 [node name="Slime" parent="Enemies" unique_id=910047814 instance=ExtResource("6_u5sy4")]

@@ -2,12 +2,11 @@ extends Node
 
 var score = 0
 
-@onready var score_label: Label = $UI/CanvasLayer/ScoreLabel
-@onready var game_manager: Node = %GameManager
+@onready var score_label: Label = get_tree().current_scene.get_node("UI/CanvasLayer/ScoreLabel")
 
 
 func increment_score():
 	score += 1
 	print(score)
 	# update players score gui
-	score_label.text = "Score: " + str(game_manager.score)
+	score_label.text = "Score: " + str(score)

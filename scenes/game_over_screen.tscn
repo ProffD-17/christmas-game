@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d2mdp2aovt1oh"]
 
 [ext_resource type="FontFile" uid="uid://dnrvtyynnpkrn" path="res://assets/fonts/monogram.ttf" id="1_iwahs"]
+[ext_resource type="AudioStream" uid="uid://cvwiypyufpr3y" path="res://assets/sounds/game_over.mp3" id="2_61w2s"]
 
 [node name="GameOverScreen" type="Control" unique_id=1641572890]
 layout_mode = 3
@@ -37,3 +38,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 0.043137256, 0, 0.2901961)
+
+[node name="GameOverSound" type="AudioStreamPlayer" parent="." unique_id=863530841]
+stream = ExtResource("2_61w2s")
+bus = &"SFX"

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dwt7gafdusmuh" path="res://scripts/slime.gd" id="1_n6pvg"]
 [ext_resource type="Texture2D" uid="uid://ct3vt3rqlwkyg" path="res://assets/sprites/slime_green.png" id="2_pjw23"]
-[ext_resource type="PackedScene" uid="uid://bc3aqooc5fsf6" path="res://scenes/killzone.tscn" id="3_2npkn"]
+[ext_resource type="PackedScene" uid="uid://bbj7w37kia2b" path="res://scenes/damage_zone.tscn" id="3_n6pvg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fd6lc"]
 atlas = ExtResource("2_pjw23")
@@ -51,12 +51,6 @@ sprite_frames = SubResource("SpriteFrames_vnioy")
 autoplay = "default"
 frame_progress = 0.43093744
 
-[node name="Killzone" parent="." unique_id=198225902 instance=ExtResource("3_2npkn")]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=191031763]
-position = Vector2(0, 5.5)
-shape = SubResource("RectangleShape2D_2xjuo")
-
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=1493501683]
 position = Vector2(0, 6)
 target_position = Vector2(8, 0)
@@ -64,3 +58,9 @@ target_position = Vector2(8, 0)
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=872128211]
 position = Vector2(0, 6)
 target_position = Vector2(-8, 0)
+
+[node name="DamageZone" parent="." unique_id=2077089355 instance=ExtResource("3_n6pvg")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageZone" unique_id=191031763]
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_2xjuo")

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bbj7w37kia2b"]
+
+[ext_resource type="Script" uid="uid://bumnv7gvj14wk" path="res://scripts/damage_zone.gd" id="1_ppofr"]
+
+[node name="DamageZone" type="Area2D" unique_id=2077089355]
+collision_mask = 2
+script = ExtResource("1_ppofr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

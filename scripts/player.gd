@@ -7,14 +7,22 @@ const JUMP_VELOCITY = -300.0
 # get animated sprite
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
-@onready var game_manager: Node = %GameManager
-
 # get player jump sound
 @onready var jump_sound: AudioStreamPlayer = $Jump
 
+# player health
+func _process(delta: float) -> void:
+	# end game if player has no health
+	if GameManager.player_health <= 0 and GameManager.player_alive:
+		print("called player death")
+		GameManager.player_alive = false
+		GameManager.player_death()
+	else:
+		# update players health bar
+		pass
 
 
-# this runs 60 times a second
+# player movement and animations
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():

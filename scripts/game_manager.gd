@@ -4,8 +4,7 @@ var score = 0
 
 @onready var score_label: Label = get_tree().current_scene.get_node("UI/CanvasLayer/ScoreLabel")
 
-
-
+@export var game_running: bool = true
 
 const GAME_OVER_UI = preload("res://scenes/game_over_screen.tscn")
 

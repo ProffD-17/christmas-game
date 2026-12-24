@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dq7w7w10ucj7c"]
 
 [ext_resource type="FontFile" uid="uid://dnrvtyynnpkrn" path="res://assets/fonts/monogram.ttf" id="1_nt7q6"]
+[ext_resource type="Script" uid="uid://dooo3sakw6nst" path="res://scripts/ui.gd" id="1_x4jx1"]
 
 [node name="UI" type="Control" unique_id=98692853]
 layout_mode = 3
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_x4jx1")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1162550520]
 
@@ -22,3 +24,11 @@ theme_override_font_sizes/font_size = 57
 text = "Score: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer" unique_id=253162424]
+offset_left = 671.0
+offset_top = 192.0
+offset_right = 675.0
+offset_bottom = 219.0
+max_value = 3.0
+show_percentage = false

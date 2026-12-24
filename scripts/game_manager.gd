@@ -7,7 +7,15 @@ var score: int = 0
 
 # keep track of players health
 const PLAYER_STARTER_HEALTH = 3
-@export var player_health: int = PLAYER_STARTER_HEALTH
+# make a signal for when the players health is changed
+signal health_changed(new_health)
+@export var player_health: int = PLAYER_STARTER_HEALTH:
+	set(value):
+		player_health = value
+		print("emited signal")
+		health_changed.emit(player_health)
+		check_for_death()
+		
 @export var player_alive: bool = true
 
 const GAME_OVER_UI = preload("res://scenes/game_over_screen.tscn")
@@ -19,6 +27,12 @@ func increment_score():
 	# update players score gui
 	var score_label: Label = get_tree().current_scene.get_node("UI/CanvasLayer/ScoreLabel")
 	score_label.text = "Score: " + str(score)
+
+
+# check the players health when it is updated
+func check_for_death():
+	if player_health <= 0:
+		player_death()
 
 
 # execute logic for players death

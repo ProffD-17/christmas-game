@@ -10,16 +10,7 @@ const JUMP_VELOCITY = -300.0
 # get player jump sound
 @onready var jump_sound: AudioStreamPlayer = $Jump
 
-# player health
-func _process(delta: float) -> void:
-	# end game if player has no health
-	if GameManager.player_health <= 0 and GameManager.player_alive:
-		print("called player death")
-		GameManager.player_alive = false
-		GameManager.player_death()
-	else:
-		# update players health bar
-		pass
+
 
 
 # player movement and animations

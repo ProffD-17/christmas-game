@@ -9,8 +9,8 @@ func _on_body_entered(body: Node2D) -> void:
 	Engine.time_scale = 0.5
 	# make player fall off map
 	body.get_node("CollisionShape2D").queue_free()
-	# play death sound
-	body.get_node("GameOver").play()
+	# show game over screen
+	GameManager.game_over()
 	# respawn after delay
 	timer.start()
 

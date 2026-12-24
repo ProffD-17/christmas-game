@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://bj6dro052a7k8" path="res://assets/sprites/santa_sheets/run_sheet.png" id="3_dqkch"]
 [ext_resource type="AudioStream" uid="uid://dgtxkrda3x4dr" path="res://assets/sounds/jump.wav" id="4_dqkch"]
 [ext_resource type="Texture2D" uid="uid://ctsb2yr4uqv3u" path="res://assets/sprites/santa_sheets/jump/jump_up_sheet.png" id="4_fjrip"]
+[ext_resource type="AudioStream" uid="uid://b122mddjdc36r" path="res://assets/sounds/hurt.wav" id="7_fjrip"]
+[ext_resource type="AudioStream" uid="uid://cvwiypyufpr3y" path="res://assets/sounds/game_over.mp3" id="8_smehm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
 atlas = ExtResource("2_tuyoq")
@@ -161,3 +163,9 @@ shape = SubResource("CircleShape2D_e2o6t")
 [node name="Jump" type="AudioStreamPlayer" parent="." unique_id=1710937619]
 stream = ExtResource("4_dqkch")
 bus = &"SFX"
+
+[node name="Hurt" type="AudioStreamPlayer" parent="." unique_id=1751666032]
+stream = ExtResource("7_fjrip")
+
+[node name="GameOver" type="AudioStreamPlayer" parent="." unique_id=402441761]
+stream = ExtResource("8_smehm")

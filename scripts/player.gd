@@ -43,15 +43,13 @@ func _physics_process(delta: float) -> void:
 		GameManager.taking_damage = false
 		print("playing hit")
 		animated_sprite.play("hit")
-	else:
+	elif animated_sprite.animation != "hit":
 		if is_on_floor():
 			if direction == 0:
 				# not moving so play idle
-				print("playing idle")
 				animated_sprite.play("idle")
 			else:
 				# moving but on ground so play run
-				print("playing run")
 				animated_sprite.play("run")
 		else:
 			# handle in air animation

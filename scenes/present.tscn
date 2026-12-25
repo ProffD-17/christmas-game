@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://brjc8ip7apcju"]
 
-[ext_resource type="Texture2D" uid="uid://dadruv5514ex" path="res://assets/free-christmas-pixel-icons/16x16/gifts/gift_red.png" id="1_svm2c"]
+[ext_resource type="Texture2D" uid="uid://dadruv5514ex" path="res://assets/sprites/free-christmas-pixel-icons/16x16/gifts/gift_red.png" id="1_svm2c"]
 [ext_resource type="Script" uid="uid://dfej7cb8bsst8" path="res://scripts/present.gd" id="1_v2viy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5sy4"]

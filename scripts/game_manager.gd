@@ -3,11 +3,10 @@ extends Node
 var score: int = 0
 
 
-@export var taking_damage: bool = false
 @export var game_running: bool = true
 
 # keep track of players health
-const PLAYER_STARTER_HEALTH = 3
+const PLAYER_STARTER_HEALTH = 300
 # make a signal for when the players health is changed
 signal health_changed(new_health)
 @export var player_health: int = PLAYER_STARTER_HEALTH:

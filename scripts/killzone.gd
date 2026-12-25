@@ -6,7 +6,7 @@ func kill_player() -> void:
 	GameManager.player_health = 0
 
 
-func _on_body_entered(body: Node2D) -> void:
+func _on_body_entered(_body) -> void:
 	kill_player()
 
 

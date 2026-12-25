@@ -3,6 +3,7 @@ extends Node
 var score: int = 0
 
 
+@export var taking_damage: bool = false
 @export var game_running: bool = true
 
 # keep track of players health
@@ -12,7 +13,6 @@ signal health_changed(new_health)
 @export var player_health: int = PLAYER_STARTER_HEALTH:
 	set(value):
 		player_health = value
-		print("emited signal")
 		health_changed.emit(player_health)
 		check_for_death()
 		
@@ -23,7 +23,6 @@ const GAME_OVER_UI = preload("res://scenes/game_over_screen.tscn")
 # update players score by 1
 func increment_score():
 	score += 1
-	print(score)
 	# update players score gui
 	var score_label: Label = get_tree().current_scene.get_node("UI/CanvasLayer/ScoreLabel")
 	score_label.text = "Score: " + str(score)

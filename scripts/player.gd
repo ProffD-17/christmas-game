@@ -39,19 +39,26 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
 	# change animations
-	if is_on_floor():
-		if direction == 0:
-			# not moving so play idle
-			animated_sprite.play("idle")
-		else:
-			# moving but on ground so play run
-			animated_sprite.play("run")
+	if GameManager.taking_damage:
+		GameManager.taking_damage = false
+		print("playing hit")
+		animated_sprite.play("hit")
 	else:
-		# handle in air animation
-		if velocity.y >= 0:
-			animated_sprite.play("rise")
+		if is_on_floor():
+			if direction == 0:
+				# not moving so play idle
+				print("playing idle")
+				animated_sprite.play("idle")
+			else:
+				# moving but on ground so play run
+				print("playing run")
+				animated_sprite.play("run")
 		else:
-			animated_sprite.play("fall")
+			# handle in air animation
+			if velocity.y >= 0:
+				animated_sprite.play("rise")
+			else:
+				animated_sprite.play("fall")
 
 	move_and_slide()
 	

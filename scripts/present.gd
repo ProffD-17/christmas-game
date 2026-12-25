@@ -1,7 +1,6 @@
 extends Area2D
 
 
-func _on_body_entered(body: Node2D) -> void:
-	print("Get present")
+func _on_body_entered(_body) -> void:
 	GameManager.increment_score()
 	queue_free()

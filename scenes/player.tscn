@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://1iggwtq82py5" path="res://assets/sprites/santa_sheets/idle_sheet.png" id="2_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://0o7nofqtjxi1" path="res://assets/sprites/santa_sheets/jump/jump_down_sheet.png" id="2_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://bj6dro052a7k8" path="res://assets/sprites/santa_sheets/run_sheet.png" id="3_dqkch"]
+[ext_resource type="Texture2D" uid="uid://btpxs32eaayhv" path="res://assets/sprites/santa_sheets/hit_sheet.png" id="3_ur7pv"]
 [ext_resource type="AudioStream" uid="uid://dgtxkrda3x4dr" path="res://assets/sounds/jump.wav" id="4_dqkch"]
 [ext_resource type="Texture2D" uid="uid://ctsb2yr4uqv3u" path="res://assets/sprites/santa_sheets/jump/jump_up_sheet.png" id="4_fjrip"]
 [ext_resource type="AudioStream" uid="uid://b122mddjdc36r" path="res://assets/sounds/hurt.wav" id="7_fjrip"]
@@ -16,6 +17,18 @@ region = Rect2(0, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_fulsm"]
 atlas = ExtResource("2_tuyoq")
 region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4ail"]
+atlas = ExtResource("3_ur7pv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a38lo"]
+atlas = ExtResource("3_ur7pv")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ni07"]
+atlas = ExtResource("3_ur7pv")
+region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
 atlas = ExtResource("2_qhqgy")
@@ -88,6 +101,20 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_i4ail")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a38lo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ni07")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_qlg0r")
 }, {
 "duration": 1.0,
@@ -153,7 +180,7 @@ script = ExtResource("1_g2els")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1803321866]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_i3pqv")
-animation = &"rise"
+animation = &"hit"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1290140387]

@@ -11,24 +11,31 @@ const JUMP_VELOCITY = -300.0
 @onready var jump_sound: AudioStreamPlayer = $Jump
 
 const KNOCKBACK_SRENGTH_X = 75
-const KNOCKBACK_STRENGTH_Y = 100
+const KNOCKBACK_STRENGTH_Y = -100 # -ive to go up
 
 # deal one damage to the player
-func damage_player():
+func damage_player(damaging_object):
 	# take health point from player
 	GameManager.player_health -= 1
 	# play hit animation
 	animated_sprite.play("hit")
 	# make player take knockback
+	take_knockback(damaging_object)
+
+
+# make the player take knockback away from what hit them
+func take_knockback(damaging_object):
 	# get knockback direction
-	if animated_sprite.flip_h: # facing left THIS MIGHT WORK BECAUSE IDLE ANIMATION FACES RIGHT AND PLAYER COULD BE HIT FROM BEHIND
-		# move right
+	var player_position = self.global_position
+	var damaging_object_position = damaging_object.global_position
+	if player_position.x > damaging_object_position.x:
+		# move to right
 		velocity.x += KNOCKBACK_SRENGTH_X
-	else: # facing right
-		# move left
+	else: # this means if you hit the top you will be hit left MAYBE: change to move back in the direction of the players movement direction
+		# move to left
 		velocity.x -= KNOCKBACK_SRENGTH_X
-	# slight upwards hit
-	velocity.y -= KNOCKBACK_STRENGTH_Y
+	# apply vertical knockback
+	velocity.y = KNOCKBACK_STRENGTH_Y
 
 
 # player movement and animations

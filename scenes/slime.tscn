@@ -43,6 +43,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2xjuo"]
 size = Vector2(12, 13)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n6pvg"]
+size = Vector2(14, 14)
+
 [node name="Slime" type="Node2D" unique_id=910047814]
 script = ExtResource("1_n6pvg")
 
@@ -64,3 +67,11 @@ target_position = Vector2(-8, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageZone" unique_id=191031763]
 position = Vector2(0, 5.5)
 shape = SubResource("RectangleShape2D_2xjuo")
+debug_color = Color(0.70196074, 0, 0.014336099, 0.41960785)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=2021342828]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1506532077]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_n6pvg")

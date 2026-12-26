@@ -97,5 +97,12 @@ func _input(event):
 			print("already punching")
 			return
 		# play punch animation
-		print("punching")
 		animated_sprite.play("punch")
+		# check for enemies in damage zone
+		var attack_area = $AttackArea
+		var enemies = get_tree().root.get_node("Game/Enemies").get_children()
+		for enemy in enemies:
+			if enemy.get_node("Hitbox") in attack_area.get_overlapping_areas():
+				# damage eneny
+				print("enemy in attack area")
+				pass

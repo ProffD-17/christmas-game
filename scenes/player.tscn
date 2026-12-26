@@ -252,6 +252,7 @@ stream = ExtResource("7_fjrip")
 stream = ExtResource("8_smehm")
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=254594974]
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1351557602]
 position = Vector2(17, -5)

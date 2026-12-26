@@ -65,13 +65,16 @@ func _physics_process(delta: float) -> void:
 			velocity.x = direction * SPEED
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
-			
+		
+		
 		# change animatiomn
-		if is_on_floor():
+		# let punch finnish before other animations begin
+		if animated_sprite.animation == "punch" and animated_sprite.is_playing():
+			pass
+		elif is_on_floor():
 			if direction == 0:
 				# not moving so play idle
 				animated_sprite.play("idle")
-				print("playing idle")
 			else:
 				# moving but on ground so play run
 				animated_sprite.play("run")
@@ -81,6 +84,18 @@ func _physics_process(delta: float) -> void:
 				animated_sprite.play("rise")
 			else:
 				animated_sprite.play("fall")
-
-	move_and_slide()
 	
+	move_and_slide()
+
+
+# handle player input that isnt movement
+func _input(event):
+	# punching
+	if event.is_action_pressed("punch"):
+		# dont let user punch wile they are punching
+		if animated_sprite.animation == "punch" and animated_sprite.is_playing():
+			print("already punching")
+			return
+		# play punch animation
+		print("punching")
+		animated_sprite.play("punch")

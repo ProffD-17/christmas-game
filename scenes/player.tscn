@@ -220,10 +220,11 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e2o6t"]
+radius = 10.049875
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jxjdt"]
 radius = 5.0
-height = 14.0
+height = 18.0
 
 [node name="Player" type="CharacterBody2D" unique_id=511246535]
 collision_layer = 2
@@ -232,10 +233,8 @@ script = ExtResource("1_g2els")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1803321866]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_i3pqv")
-animation = &"punch"
+animation = &"idle"
 autoplay = "idle"
-frame = 5
-frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1290140387]
 position = Vector2(1, -6)
@@ -252,9 +251,10 @@ stream = ExtResource("7_fjrip")
 stream = ExtResource("8_smehm")
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=254594974]
+collision_layer = 0
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1351557602]
-position = Vector2(17, -5)
+position = Vector2(15, -5)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_jxjdt")

@@ -38,14 +38,22 @@ func _physics_process(delta: float) -> void:
 			velocity.y = JUMP_VELOCITY
 			jump_sound.play()
 		
+		var attack_area_collision = $AttackArea/CollisionShape2D
 		# Get the input direction and handle the movement/direction
 		var direction := Input.get_axis("move_left", "move_right")
 		if direction:
 			# change sprite to face movement direction
 			if direction > 0:
+				# flip sprite
 				animated_sprite.flip_h = false
+				# change side attack area is on
+				attack_area_collision.position.x = 15
+				# attack area collision shape: x 15 y -5
 			else:
 				animated_sprite.flip_h = true
+				# change side attack area is on
+				attack_area_collision.position.x = -16
+				# attack area collision shape: x -16 y -5
 			# set speed
 			velocity.x = direction * SPEED
 		else:
@@ -78,16 +86,18 @@ func _input(event):
 	# punching
 	if event.is_action_pressed("punch"):
 		# dont let user punch wile they are punching
-		if animated_sprite.animation == "punch" and animated_sprite.is_playing():
-			print("already punching")
-			return
-		# play punch animation
-		animated_sprite.play("punch")
+		if not (animated_sprite.animation == "punch" and animated_sprite.is_playing()):
+			# play punch animation
+			animated_sprite.play("punch")
+
+
+func _process(_delta: float) -> void:
+	# check for enemies to damage
+	if animated_sprite.animation == "punch" and animated_sprite.is_playing():
 		# check for enemies in damage zone
 		var attack_area = $AttackArea
 		var enemies = get_tree().root.get_node("Game/Enemies").get_children()
-		for enemy in enemies:
-			if enemy in attack_area.get_overlapping_areas():
+		for object in attack_area.get_overlapping_bodies():
+			if object in enemies:
 				# damage eneny
-				enemy.take_damage(self)
-				pass
+				object.take_damage(self) # self is player which is the attacker

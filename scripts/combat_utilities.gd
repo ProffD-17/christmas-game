@@ -11,3 +11,8 @@ static func apply_knockback(hit, hitter):
 		hit.velocity.x = - GameManager.KNOCKBACK_SRENGTH_X
 	# apply vertical knockback
 	hit.velocity.y = GameManager.KNOCKBACK_STRENGTH_Y
+
+
+# TODO: figure out why slime doesnt take x knockback
+# add bool to track if current punch has delt damage
+# add invincibility frames to player when hit

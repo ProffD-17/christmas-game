@@ -12,18 +12,23 @@ var slime_health = SLIME_STARTER_HEALTH
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+# handle slime movement
 func _physics_process(delta: float) -> void:
-	# handle smime bouncing off walls
-	if ray_cast_left.is_colliding():
-		direction = 1
-		animated_sprite.flip_h = false
-	elif ray_cast_right.is_colliding():
-		direction = -1
-		animated_sprite.flip_h = true
+	# gravity
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	else:
+		# slime should not do normal movement in air only movement applied by knockback
+		# handle smime bouncing off walls
+		if ray_cast_left.is_colliding():
+			direction = 1
+			animated_sprite.flip_h = false
+		elif ray_cast_right.is_colliding():
+			direction = -1
+			animated_sprite.flip_h = true
 	
-	# move
-	velocity.x = SPEED * direction
+		# move
+		velocity.x = SPEED * direction
 	move_and_slide()
 
 
@@ -32,11 +37,12 @@ func _process(delta: float) -> void:
 	# play idle if not being hit
 	if not (animated_sprite.animation == "hit" and animated_sprite.is_playing()):
 		animated_sprite.play("idle")
-	 
-	
 
 
 func take_damage(attacker):
+	# dissable combos by making slime only take damage when it isnt currently taking knockback( in the air)
+	if not is_on_floor():
+		return
 	# play hurt animation
 	animated_sprite.play("hit")
 	# take knockback
@@ -47,6 +53,3 @@ func slime_death():
 	# play death animation
 	# delete slime from game
 	pass
-	
-	
-# TODO change slime root node to character body 2d

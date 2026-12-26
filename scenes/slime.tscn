@@ -4,6 +4,22 @@
 [ext_resource type="Texture2D" uid="uid://ct3vt3rqlwkyg" path="res://assets/sprites/slime_green.png" id="2_pjw23"]
 [ext_resource type="PackedScene" uid="uid://bbj7w37kia2b" path="res://scenes/damage_zone.tscn" id="3_n6pvg"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6pvg"]
+atlas = ExtResource("2_pjw23")
+region = Rect2(0, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjw23"]
+atlas = ExtResource("2_pjw23")
+region = Rect2(24, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2npkn"]
+atlas = ExtResource("2_pjw23")
+region = Rect2(48, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnioy"]
+atlas = ExtResource("2_pjw23")
+region = Rect2(72, 48, 24, 24)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_fd6lc"]
 atlas = ExtResource("2_pjw23")
 region = Rect2(0, 24, 24, 24)
@@ -24,6 +40,23 @@ region = Rect2(72, 24, 24, 24)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_n6pvg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjw23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2npkn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnioy")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_fd6lc")
 }, {
 "duration": 1.0,
@@ -36,7 +69,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_0l8pv")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"idle",
 "speed": 10.0
 }]
 
@@ -51,8 +84,8 @@ script = ExtResource("1_n6pvg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1276385403]
 sprite_frames = SubResource("SpriteFrames_vnioy")
-autoplay = "default"
-frame_progress = 0.43093744
+animation = &"idle"
+autoplay = "idle"
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=1493501683]
 position = Vector2(0, 6)

@@ -1,0 +1,13 @@
+# apply knockback to an object from another object
+static func apply_knockback(hit, hitter):
+	# get knockback direction
+	var hit_position = hit.global_position
+	var hitter_position = hitter.global_position
+	if hit_position.x > hitter_position.x:
+		# move to right
+		hit.velocity.x += GameManager.KNOCKBACK_SRENGTH_X
+	else: # this means if you hit the top you will be hit left MAYBE: change to move back in the direction of the players movement direction
+		# move to left
+		hit.velocity.x -= GameManager.KNOCKBACK_SRENGTH_X
+	# apply vertical knockback
+	hit.velocity.y = GameManager.KNOCKBACK_STRENGTH_Y

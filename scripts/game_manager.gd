@@ -2,6 +2,8 @@ extends Node
 
 var score: int = 0
 
+const KNOCKBACK_SRENGTH_X = 75
+const KNOCKBACK_STRENGTH_Y = -100 # -ive to go up
 
 @export var game_running: bool = true
 

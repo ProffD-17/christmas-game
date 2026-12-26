@@ -19,13 +19,19 @@ func _process(delta: float) -> void:
 	elif ray_cast_right.is_colliding():
 		direction = -1
 		animated_sprite.flip_h = true
+	
+	# handle animations
+	# play idle if not being hit
+	if not (animated_sprite.animation == "hit" and animated_sprite.is_playing()):
+		animated_sprite.play("idle")
 	 
 	# move
 	position.x += SPEED * direction * delta
 
 
-func take_damage():
+func take_damage(attacker):
 	# play hurt animation
+	animated_sprite.play("hit")
 	# take knockback
 	pass
 

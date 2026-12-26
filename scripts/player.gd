@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+const CombatUtilities = preload("res://scripts/combat_utilities.gd")
+
 # constants
 const SPEED = 90
 const JUMP_VELOCITY = -300.0
@@ -10,9 +12,6 @@ const JUMP_VELOCITY = -300.0
 # get player jump sound
 @onready var jump_sound: AudioStreamPlayer = $Jump
 
-const KNOCKBACK_SRENGTH_X = 75
-const KNOCKBACK_STRENGTH_Y = -100 # -ive to go up
-
 # deal one damage to the player
 func damage_player(damaging_object):
 	# take health point from player
@@ -20,22 +19,8 @@ func damage_player(damaging_object):
 	# play hit animation
 	animated_sprite.play("hit")
 	# make player take knockback
-	take_knockback(damaging_object)
+	CombatUtilities.apply_knockback(self, damaging_object)
 
-
-# make the player take knockback away from what hit them
-func take_knockback(damaging_object):
-	# get knockback direction
-	var player_position = self.global_position
-	var damaging_object_position = damaging_object.global_position
-	if player_position.x > damaging_object_position.x:
-		# move to right
-		velocity.x += KNOCKBACK_SRENGTH_X
-	else: # this means if you hit the top you will be hit left MAYBE: change to move back in the direction of the players movement direction
-		# move to left
-		velocity.x -= KNOCKBACK_SRENGTH_X
-	# apply vertical knockback
-	velocity.y = KNOCKBACK_STRENGTH_Y
 
 
 # player movement and animations
@@ -104,5 +89,5 @@ func _input(event):
 		for enemy in enemies:
 			if enemy.get_node("Hitbox") in attack_area.get_overlapping_areas():
 				# damage eneny
-				print("enemy in attack area")
+				enemy.take_damage(self)
 				pass

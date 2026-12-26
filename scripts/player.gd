@@ -87,7 +87,7 @@ func _input(event):
 		var attack_area = $AttackArea
 		var enemies = get_tree().root.get_node("Game/Enemies").get_children()
 		for enemy in enemies:
-			if enemy.get_node("Hitbox") in attack_area.get_overlapping_areas():
+			if enemy in attack_area.get_overlapping_areas():
 				# damage eneny
 				enemy.take_damage(self)
 				pass

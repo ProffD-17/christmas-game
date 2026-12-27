@@ -4,8 +4,8 @@ const CombatUtilities = preload("res://scripts/combat_utilities.gd")
 
 var direction = 1
 const SPEED = 60
-const SLIME_STARTER_HEALTH = 1
-var slime_health = SLIME_STARTER_HEALTH
+const SLIME_STARTER_HEALTH = 3
+var slime_health: int = SLIME_STARTER_HEALTH
 @export var just_hit: bool = false
 
 @onready var ray_cast_right: RayCast2D = $RayCastRight
@@ -28,19 +28,23 @@ func _physics_process(delta: float) -> void:
 		direction = -1
 		animated_sprite.flip_h = true
 	
-	if is_on_floor() and not just_hit:
+	# dont reset velocity if just hit or in air or dying
+	if is_on_floor() and not just_hit and not (animated_sprite.animation == "death" and animated_sprite.is_playing()):
 		# move
 		velocity.x = SPEED * direction
 	
+	# stop slime from sliding when dying
+	
 	move_and_slide()
 	
+	# reset just hit after moved
 	just_hit = false
 
 
 func _process(_delta: float) -> void:
 	# handle animations
 	# play idle if not being hit
-	if not (animated_sprite.animation == "hit" and animated_sprite.is_playing()):
+	if not ((animated_sprite.animation == "hit" or animated_sprite.animation == "death") and animated_sprite.is_playing()):
 		animated_sprite.play("idle")
 
 
@@ -52,9 +56,20 @@ func take_damage(attacker):
 	animated_sprite.play("hit")
 	# take knockback
 	CombatUtilities.apply_knockback(self, attacker)
+	# take away health point
+	var damage = 1
+	if attacker.get("attack_damage") != null:
+		damage = attacker.attack_damage
+	slime_health -= damage
+	# check for death
+	if slime_health <= 0:
+		slime_death()
 
 
 func slime_death():
+	print("slime dying")
 	# play death animation
+	animated_sprite.play("death")
+	await animated_sprite.animation_finished
 	# delete slime from game
-	pass
+	queue_free()

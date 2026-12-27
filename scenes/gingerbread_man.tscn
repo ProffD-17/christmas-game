@@ -33,17 +33,13 @@ region = Rect2(0, 32, 16, 16)
 atlas = ExtResource("2_3oj1d")
 region = Rect2(16, 32, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_u0as4"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_6lai3"]
 atlas = ExtResource("3_u0d32")
-region = Rect2(0, 0, 16, 16)
+region = Rect2(0, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0mcan"]
 atlas = ExtResource("3_u0d32")
 region = Rect2(16, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6lai3"]
-atlas = ExtResource("3_u0d32")
-region = Rect2(0, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rwfon"]
 atlas = ExtResource("4_6hr0g")
@@ -104,13 +100,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_u0as4")
+"texture": SubResource("AtlasTexture_6lai3")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0mcan")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6lai3")
 }],
 "loop": 0,
 "name": &"hit",
@@ -160,7 +153,6 @@ shape = SubResource("RectangleShape2D_n6pvg")
 sprite_frames = SubResource("SpriteFrames_vnioy")
 animation = &"hit"
 autoplay = "run"
-frame = 2
 frame_progress = 1.0
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=1493501683]

@@ -23,7 +23,7 @@ After I felt I knew enough I stopped following the tutorial and added:
 - Bigger map
 - Knockback
 
-# Features
+## Features
 - Player movement
 - Collectable presents
 - Score counter
@@ -34,8 +34,23 @@ After I felt I knew enough I stopped following the tutorial and added:
 - Moving platforms
 - Stunning map design
 
+## Screenshots
+### The start of the game
+![start of the game](readme_images\game_start.png)
+### Fighting a gingerbread man enemy
+![fighting gingerbread](readme_images\fighting_gingerbread_man.png)
+### Losing the game
+![game over screen](readme_images\game_over.png)
+
+## Future improvements
+I probably wont continue this game next week but will make something similar and things I could add to that are:
+- damage numbers
+- player boost(the thing where you thrust forward)
+- throw attack
+- different enemy types
+
 ## Notes for me
-collision layers:
-	1. map blocks
-	2. presents
-	3. enemy hitboxes
+Collision layers:
+1. map blocks
+2. presents
+3. enemy hitboxes

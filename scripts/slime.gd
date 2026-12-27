@@ -29,7 +29,6 @@ func _physics_process(delta: float) -> void:
 		animated_sprite.flip_h = true
 	
 	if is_on_floor() and not just_hit:
-		print("on floor")
 		# move
 		velocity.x = SPEED * direction
 	

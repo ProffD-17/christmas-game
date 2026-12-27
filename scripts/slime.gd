@@ -43,6 +43,7 @@ func take_damage(attacker):
 	# dissable combos by making slime only take damage when it isnt currently taking knockback( in the air)
 	if not is_on_floor():
 		return
+	print("slime hit")
 	# play hurt animation
 	animated_sprite.play("hit")
 	# take knockback

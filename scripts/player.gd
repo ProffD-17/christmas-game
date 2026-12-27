@@ -80,6 +80,8 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
+# keep track of if the punch hit something so it cant hit more than one in one swing
+var punch_landed: bool = false
 
 # handle player input that isnt movement
 func _input(event):
@@ -87,6 +89,8 @@ func _input(event):
 	if event.is_action_pressed("punch"):
 		# dont let user punch wile they are punching
 		if not (animated_sprite.animation == "punch" and animated_sprite.is_playing()):
+			# new punch
+			punch_landed = false
 			# play punch animation
 			animated_sprite.play("punch")
 
@@ -99,5 +103,9 @@ func _process(_delta: float) -> void:
 		var enemies = get_tree().root.get_node("Game/Enemies").get_children()
 		for object in attack_area.get_overlapping_bodies():
 			if object in enemies:
+				# stop multiple hits with one punch
+				if punch_landed:
+					return
 				# damage eneny
 				object.take_damage(self) # self is player which is the attacker
+				punch_landed = true

@@ -151,9 +151,8 @@ shape = SubResource("RectangleShape2D_n6pvg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1276385403]
 sprite_frames = SubResource("SpriteFrames_vnioy")
-animation = &"hit"
+animation = &"run"
 autoplay = "run"
-frame_progress = 1.0
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=1493501683]
 position = Vector2(-1, 0)

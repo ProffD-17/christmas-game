@@ -34,6 +34,8 @@ func _physics_process(delta: float) -> void:
 		velocity.x = SPEED * direction
 	
 	# stop slime from sliding when dying
+	if is_on_floor() and not just_hit and animated_sprite.animation == "death" and animated_sprite.is_playing():
+		velocity.x = 0
 	
 	move_and_slide()
 	
